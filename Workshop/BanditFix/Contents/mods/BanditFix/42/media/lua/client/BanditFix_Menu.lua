@@ -15,12 +15,26 @@ local function findSquare(player, worldobjects)
     return player:getCurrentSquare()
 end
 
+-- isAdmin() can be false on a server for a real admin, so ask the player's access level too
+local lastReport
+local function isSpawnAdmin(player)
+    local level = player:getAccessLevel()
+    local report = "debug=" .. tostring(isDebugEnabled()) .. " isAdmin=" .. tostring(isAdmin())
+        .. " accessLevel=" .. tostring(level)
+    if report ~= lastReport then
+        lastReport = report
+        print("[BanditFix] menu check: " .. report)
+    end
+    return isAdmin() or string.lower(tostring(level)) == "admin"
+end
+
 local function addMissingOptions(playerID, context, worldobjects)
     local debug = isDebugEnabled()
-    if not (debug or isAdmin()) then return end
+    local player = getSpecificPlayer(playerID)
+    if not player then return end
+    if not (isSpawnAdmin(player) or debug) then return end
     if context:getOptionFromName("Spawn Bandit Clan") then return end
 
-    local player = getSpecificPlayer(playerID)
     local square = findSquare(player, worldobjects)
     if not square then return end
 

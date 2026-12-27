@@ -1,0 +1,6 @@
+version=1
+id=3864098878
+title=Living Hordes Bandit Fix
+description=Stops Living Hordes from deleting spawned bandits and keeps the Bandits spawn menu available.
+tags=Build 42;Multiplayer
+visibility=public

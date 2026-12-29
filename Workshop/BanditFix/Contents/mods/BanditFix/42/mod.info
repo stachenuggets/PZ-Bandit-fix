@@ -1,5 +1,5 @@
 name=Bandit Fix
 id=BanditFix
-description=Stops Living Hordes from deleting spawned bandits, and keeps the Bandits spawn menu from disappearing.
+description=Stops Living Hordes from deleting spawned bandits, and keeps the Bandits spawn menu from disappearing. Support me: https://ko-fi.com/stachenuggets
 require=\Bandits2
 loadModAfter=\Bandits2,\ZombieMigration
